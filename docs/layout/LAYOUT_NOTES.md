@@ -10,7 +10,10 @@
 
 ## Exact steps for FIRFilter
 1. `realinput` icon `{"x1": -50, "y1": 450, "x2": 50, "y2": 550}`, `realoutput` icon `{"x1": 950, "y1": 450, "x2": 1050, "y2": 550}`.
-2. extract, then `edit_problem.py` with
+2. extract, then `edit_problem.py` (helper script, not included in this repository) with the ops below. `pin` places a component centre at (x, y) in half-squares (1 half-square = 50 diagram units):
+```sh
+pin() { echo "add:{\"id\":\"pin:$1\",\"kind\":{\"kind\":\"pin\",\"componentId\":\"$1\",\"at\":{\"x\":$2,\"y\":$3}},\"strength\":{\"tier\":\"required\",\"weight\":1}}"; }
+```
 ```
 lock-orientation unpin-ports port-edges grid:14x9
 $(pin realinput 0 3) $(pin realoutput 25 13)
@@ -19,7 +22,7 @@ $(pin __junction_1 6 3) $(pin __junction_3 14 3)
 $(pin gain 3 8) $(pin gain1 7 8) $(pin gain2 15 8) $(pin gain3 19 8)
 $(pin add 10 13) $(pin add1 18 13) $(pin add3 22 13)
 ```
-3. solve → `fir_routes.py sol0.json hand0.json` → `fix_junction_order.py` → apply → verify_edges.
+3. solve → `fir_routes.py sol0.json hand0.json` (included here) → `fix_junction_order.py` → apply → `verify_edges` (`fix_junction_order.py` and `verify_edges` are helper scripts, not included in this repository).
 
 Why hand routes: the router always leads out one half-square from each port. With blocks this
 close together that produced S-bends, and in one case two different nets touching at a point
