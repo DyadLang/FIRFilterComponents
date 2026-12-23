@@ -6,6 +6,16 @@ A finite impulse response filter built from clocked delays and weighted taps.
 
 [Dyad 3.6 validation](docs/upgrade-3.6-validation.md) (historical: [Dyad 3.5 validation](docs/upgrade-3.5-validation.md))
   
+## Get this demo
+
+This demo is part of the [DyadDemos](https://github.com/DyadLang/DyadDemos) collection.
+Get it on its own with:
+
+```sh
+git clone https://github.com/DyadLang/FIRFilterComponents.git
+cd FIRFilterComponents
+```
+
 ## Getting Started
   
 This library was created with the Dyad Studio VS Code extension.  Your Dyad
