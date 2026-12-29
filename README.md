@@ -53,4 +53,6 @@ can run the provided example models by doing the following:
 9. To plot results of the `World` simulation, simply type `plot(World())`.
 
 10. You can plot variations on that simulation using keyword arguments.  For example,
-    try `plot(World(stop=20, k=4))`.
+    try `plot(World(stop=20, h=1.4))`, which runs for 20 s
+    with twice the default convective heat transfer coefficient `h`, so the
+    temperature relaxes faster toward the ambient `T_inf`.
